@@ -36,7 +36,7 @@ Overview, Customers, Projects (details/tasks), Tasks, Team (members/invitations/
 6. [x] Unit/integration/E2E tests and local production verification.
 7. [x] Documentation, Docker, CI and deployment preparation.
 
-Cloud account provisioning/public deployment and Docker execution remain external verification steps, as documented in DEVELOPMENT_PROGRESS.md.
+Cloud provisioning and public deployment were completed and live-tested on 3 December 2026 using GitHub, Render web/API services and MongoDB Atlas. Docker execution remains unverified. See docs/DEPLOYMENT.md and DEVELOPMENT_PROGRESS.md.
 
 ## Validation
 

@@ -2,6 +2,8 @@
 
 A functional multi-tenant SaaS demonstration for BIT-WOLF. Three independent fictional businesses share one application and MongoDB database while server-side authorization isolates their records. This repository contains a Next.js web app and a separate Express API, ready to configure for Vercel, Render and MongoDB Atlas.
 
+**Live:** [Try WorkspaceOS](https://workspaceos-web-760w.onrender.com) · [API health](https://workspaceos-api-760w.onrender.com/api/health) · [Deployment and live test report](docs/DEPLOYMENT.md). The web app and API are deployed on Render, with the database on MongoDB Atlas. Free instances may take about a minute to wake after inactivity.
+
 ## Start locally
 
 Requires Node.js 24 LTS and npm. No Flutter/mobile app is included because this is a responsive web SaaS project.
@@ -107,4 +109,4 @@ The API resolves the root `.env` file even when run through an npm workspace. Fo
 
 This portfolio demo does not send emails, process payments, connect external business systems, or support real customer onboarding/password recovery. Invoice payment states, plan changes and invitation delivery are explicitly simulated. Uploaded content is privately stored as bounded MongoDB binary objects; no public storage URL exists. It is not an antivirus scanning service. There is no background job queue or Redis cache because these workflows execute synchronously and do not require them. HTTP responses are `no-store, private`; TanStack Query is keyed/cleared on tenant changes. Rate limiting and error summaries are per API process; use a shared limiter/telemetry backend before horizontally scaling the API. No real credentials or business data should be placed in public demo workspaces.
 
-Enterprise limits are configurable in the server-owned Plan collection by a database operator, not public demo clients. Expired sandboxes must be removed with the provided cleanup command on a daily hosting cron schedule. Public deployment has not been performed by this repository setup; hosting accounts, a GitHub repository, environment secrets and Atlas network access must be configured by the owner.
+Enterprise limits are configurable in the server-owned Plan collection by a database operator, not public demo clients. Expired sandboxes must be removed with the provided cleanup command on an approved daily schedule; a paid recurring hosting job has not been provisioned. The verified Render/Atlas deployment, CI run and live tests are recorded in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Database credentials remain in hosting secrets.

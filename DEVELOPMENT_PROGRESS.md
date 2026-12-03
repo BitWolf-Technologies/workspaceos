@@ -1,6 +1,15 @@
 # Development progress
 
-Updated 2 December 2026.
+Updated 3 December 2026.
+
+## Verified cloud release
+
+- Pushed the complete project to https://github.com/BitWolf-Technologies/workspaceos.
+- Deployed Next.js and Express on separate Free Render services in Singapore; both reached live and the Blueprint reached in_sync.
+- Provisioned a dedicated MongoDB Atlas project/Free cluster, restricted database user and Singapore-only Render egress allowlist. Secrets are stored in Render.
+- Live application: https://workspaceos-web-760w.onrender.com. API health: https://workspaceos-api-760w.onrender.com/api/health.
+- GitHub Actions passed the complete Node.js 24 pipeline, including 15 API/unit/integration tests and three browser tests.
+- All three live desktop/mobile browser tests and ten direct live API security check groups passed. Details: docs/DEPLOYMENT.md.
 
 ## Latest design update
 
@@ -22,7 +31,7 @@ Updated 2 December 2026.
 - Responsive light/dark interface, private document attachment downloads, locally bundled Inter fonts and keyboard-accessible dialogs/navigation.
 - Safe sandbox reset, expired-sandbox cleanup command, structured logs, readiness endpoint and graceful shutdown.
 - README, API reference, architecture/data diagrams, permissions matrix, security results, backup/recovery/scaling guidance, Docker/Compose, Render Blueprint, Vercel config and GitHub Actions.
-- Local Git repository initialized. No remote repository or public release created.
+- Git repository published to BIT-WOLF's GitHub account; the public application is deployed and live-tested.
 
 ## Features currently under development
 
@@ -30,8 +39,8 @@ Updated 2 December 2026.
 
 ## Remaining external verification
 
-- Configure the intended GitHub repository, branch protection and remote CI execution.
-- Provision/configure Atlas, Render and Vercel, supply secrets, verify HTTPS/cookie/proxy behavior and run acceptance tests on the deployed origin.
+- GitHub branch protection, durable external monitoring and production backup/restore drills remain operational hardening tasks.
+- Vercel remains an optional alternative frontend target; this deployment uses Render for both applications as requested.
 - Execute Docker builds/Compose in an environment with Docker available.
 - Schedule daily sandbox cleanup on the host, configure durable external monitoring and complete a production backup/restore drill.
 
@@ -70,10 +79,10 @@ Updated 2 December 2026.
 - Quick-start launcher database is ephemeral; persistent local Docker MongoDB or Atlas is documented for durable data.
 - API rate-limit/error state is process-local. Shared limiting/durable telemetry is required before horizontal API scaling.
 - The 24-hour retention cleanup script must be scheduled on the hosting platform; access expires immediately even before deletion runs.
-- Local runtime was Node.js 26.13.0. Node.js 24 LTS is the documented deployment/CI target; remote CI has not executed here.
+- Local runtime was Node.js 26.13.0. Remote GitHub CI and Render deployment passed on Node.js 24; Render resolved 24.23.0 at deployment time.
 - Chromium desktop/mobile tested; Safari/Firefox, physical devices and Docker were not executed. No mobile app is relevant to this project.
 
 ## Deployment status
 
 - Functional production build runs locally at http://localhost:3000 with the Express API and real MongoDB replica set.
-- Deployment preparation complete for Vercel web, Render API and MongoDB Atlas. No public deployment has been made or claimed.
+- Public Render web/API and Atlas database are deployed and verified. Both HTTPS health endpoints return 200 with database connected. Resource URLs, current limits and live test evidence are recorded in docs/DEPLOYMENT.md.

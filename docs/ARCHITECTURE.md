@@ -4,7 +4,7 @@ The mandatory BIT-WOLF stack supersedes the SQL/Prisma/RLS references in the spe
 
 ```mermaid
 flowchart LR
-  Visitor[Browser: Next.js / React] -->|same-origin /api| Web[Vercel Next.js rewrite]
+  Visitor[Browser: Next.js / React] -->|same-origin /api| Web[Render Next.js rewrite]
   Web -->|HTTPS| API[Render Express API]
   API --> Auth[Opaque session + CSRF]
   Auth --> Context[Verified membership + role]
