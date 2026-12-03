@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+projects:
+  - name: workspaceos
+    environments:
+      - name: production
+        services:
+          - type: web
+            runtime: node
+            region: singapore
+            plan: free
+            autoDeployTrigger: checksPass
+            name: workspaceos-api
+            buildCommand: npm ci --include=dev && npm run build -w @workspaceos/api
+            startCommand: node apps/api/dist/scripts/migrate.js && npm run start -w
+              @workspaceos/api
+            healthCheckPath: /api/health
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: NODE_ENV
+                value: production
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: PORT
+                value: "4000"
+              - key: SESSION_SECRET
+                generateValue: true
+              - key: MONGODB_URI
+                sync: false
+              - key: WEB_HOST
+                fromService:
+                  name: workspaceos-web
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME
+              - key: TRUST_PROXY
+                value: "1"
+              - key: DEMO_PASSWORD
+                value: WorkspaceDemo2026!
+          - type: web
+            runtime: node
+            region: singapore
+            plan: free
+            autoDeployTrigger: checksPass
+            name: workspaceos-web
+            buildCommand: npm ci --include=dev && npm run build -w @workspaceos/web
+            startCommand: npm run start -w @workspaceos/web -- --port $PORT
+            healthCheckPath: /
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: NODE_ENV
+                value: production
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: API_HOST
+                fromService:
+                  name: workspaceos-api
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME

@@ -1,0 +1,37 @@
+{
+  "name": "workspaceos",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w @workspaceos/api\" \"npm run dev -w @workspaceos/web\"",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint apps tests scripts --max-warnings=0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run db:migrate -w @workspaceos/api",
+    "db:seed": "npm run db:seed -w @workspaceos/api",
+    "demo": "node scripts/demo.mjs",
+    "format": "prettier --write apps scripts tests docs *.json *.ts *.mjs *.md *.yaml .github/workflows/*.yml",
+    "db:cleanup": "tsx apps/api/src/scripts/cleanup.ts",
+    "validate:deployment": "node scripts/validate-deployment.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.0",
+    "ajv": "^8.20.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "mongodb-memory-server": "^10.3.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.14",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}

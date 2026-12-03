@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:7.0.24
+    command: [mongod, --replSet, rs0, --bind_ip_all]
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          'mongosh --quiet --eval ''try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "mongo:27017"}] }).ok }'' | grep 1',
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/workspaceos?replicaSet=rs0
+    command: [node, apps/api/dist/scripts/migrate.js]
+    depends_on:
+      mongo:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      MONGODB_URI: mongodb://mongo:27017/workspaceos?replicaSet=rs0
+      WEB_ORIGIN: http://localhost:3000
+      PORT: 4000
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        API_ORIGIN: http://api:4000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+volumes:
+  mongo-data:

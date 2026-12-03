@@ -1,0 +1,86 @@
+/* Keep core business information readable in the compact desktop workspace. */
+.nav-item {
+  font-size: 13px;
+}
+.panel-heading h2 {
+  font-size: 14px;
+}
+.panel-heading p {
+  font-size: 11px;
+}
+.stat-top {
+  font-size: 12px;
+}
+.stat-card > p {
+  font-size: 11px;
+}
+.data-table th {
+  font-size: 11px;
+}
+.data-table td,
+.project-cell strong,
+.record-name .text-link {
+  font-size: 12px;
+}
+.project-cell small {
+  font-size: 10px;
+}
+.task-line strong {
+  font-size: 12px;
+}
+.task-line small {
+  font-size: 10px;
+}
+.task-legend > div {
+  font-size: 11px;
+}
+.activity-mini p {
+  font-size: 11px;
+}
+.activity-mini p > span {
+  font-size: 10px;
+}
+.field > span {
+  font-size: 12px;
+}
+.page-heading p {
+  font-size: 13px;
+}
+.isolation-banner strong {
+  font-size: 12px;
+}
+.isolation-banner p {
+  font-size: 11px;
+}
+@media (max-width: 900px) {
+  .sidebar {
+    visibility: hidden;
+  }
+  .sidebar.sidebar-open {
+    visibility: visible;
+  }
+}
+@media (max-width: 650px) {
+  .project-cell strong {
+    font-size: 11px;
+  }
+  .project-cell small {
+    font-size: 10px;
+  }
+  .task-line strong {
+    font-size: 11px;
+  }
+  .stat-card > p,
+  .stat-top {
+    font-size: 10px;
+  }
+  .page-heading p {
+    font-size: 12px;
+  }
+  .isolation-banner strong {
+    font-size: 11px;
+  }
+  .isolation-banner p {
+    font-size: 10px;
+  }
+}
