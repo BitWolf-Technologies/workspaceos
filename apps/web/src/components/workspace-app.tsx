@@ -169,7 +169,11 @@ export function Workspace({ me, section }: { me: any; section: string }) {
         aria-label="Close navigation"
         onClick={() => setMobile(false)}
       />
-      <aside className={`sidebar ${mobile ? "sidebar-open" : ""}`}>
+      <aside
+        className={`sidebar ${mobile ? "sidebar-open" : ""}`}
+        tabIndex={0}
+        aria-label="Workspace sidebar"
+      >
         <Link href="/" className="brand-link">
           <Logo />
         </Link>

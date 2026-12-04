@@ -1,6 +1,14 @@
 # Development progress
 
-Updated 3 December 2026.
+Updated 4 December 2026.
+
+## Sidebar and browser icon update
+
+- Made the fixed sidebar independently scrollable with mouse/touch/keyboard support, preventing flex items from shrinking away in short desktop and mobile viewports.
+- Kept organization menus within the sidebar's scrolling width.
+- Added a Crimson Rose layered-workspace SVG favicon through Next.js App Router's icon convention.
+- Added a browser regression check covering short-view navigation reachability, independent scrolling, organization switching menu bounds and favicon loading.
+- Local validation passed: ESLint, TypeScript, production web build and the focused desktop/mobile sidebar/favicon browser test.
 
 ## Verified cloud release
 

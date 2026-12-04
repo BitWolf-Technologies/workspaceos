@@ -271,6 +271,19 @@ kbd {
   display: flex;
   flex-direction: column;
   padding: 0 13px;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.sidebar:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 .org-switch {
   position: relative;
@@ -328,7 +341,7 @@ kbd {
   position: absolute;
   top: calc(100% + 7px);
   left: 0;
-  width: 280px;
+  width: 100%;
   background: var(--panel);
   box-shadow: 0 12px 35px #1c191726;
   border: 1px solid var(--border);
